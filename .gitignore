@@ -1,0 +1,18 @@
+# secrets & env
+gpg_passphrase.txt
+.env
+.env.gpg
+
+# terraform/cdktf
+*.tfstate
+*.tfstate.backup
+cdktf.out/
+.terraform/
+
+# node
+node_modules/
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/
