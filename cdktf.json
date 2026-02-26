@@ -1,0 +1,11 @@
+{
+  "language": "typescript",
+  "app": "npx ts-node main.ts",
+  "projectId": "95c7f5be-25cd-42de-9a04-52c3ced66b5b",
+  "sendCrashReports": "false",
+  "terraformProviders": ["kreuzwerker/docker@~> 2.22.0"],
+  "terraformModules": [],
+  "context": {
+
+  }
+}

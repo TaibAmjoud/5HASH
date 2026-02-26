@@ -1,0 +1,16 @@
+{
+  "stacks": {
+    "5Hash": {
+      "annotations": [
+      ],
+      "constructPath": "5Hash",
+      "dependencies": [
+      ],
+      "name": "5Hash",
+      "stackMetadataPath": "stacks\\5Hash\\metadata.json",
+      "synthesizedStackPath": "stacks\\5Hash\\cdk.tf.json",
+      "workingDirectory": "stacks\\5Hash"
+    }
+  },
+  "version": "0.20.8"
+}

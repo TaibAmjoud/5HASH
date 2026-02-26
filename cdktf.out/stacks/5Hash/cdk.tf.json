@@ -1,0 +1,236 @@
+{
+  "//": {
+    "metadata": {
+      "backend": "local",
+      "stackName": "5Hash",
+      "version": "0.20.8"
+    },
+    "outputs": {
+    }
+  },
+  "provider": {
+    "docker": [
+      {
+      }
+    ]
+  },
+  "resource": {
+    "docker_container": {
+      "MySQLContainer": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/MySQLContainer",
+            "uniqueId": "MySQLContainer"
+          }
+        },
+        "env": [
+          "MYSQL_ROOT_PASSWORD=secret",
+          "MYSQL_DATABASE=prestashop",
+          "MYSQL_USER=prestashop_user",
+          "MYSQL_PASSWORD=prestashop_pass"
+        ],
+        "image": "${docker_image.MySQLImage.name}",
+        "name": "mysql",
+        "networks_advanced": [
+          {
+            "aliases": [
+              "db"
+            ],
+            "name": "${docker_network.network.name}"
+          }
+        ],
+        "volumes": [
+          {
+            "container_path": "/var/lib/mysql",
+            "volume_name": "${docker_volume.swiftyVolume.name}"
+          }
+        ]
+      },
+      "NginxLoadBalancer": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/NginxLoadBalancer",
+            "uniqueId": "NginxLoadBalancer"
+          }
+        },
+        "image": "${docker_image.NginxImage.name}",
+        "name": "nginx-load-balancer",
+        "networks_advanced": [
+          {
+            "name": "${docker_network.network.name}"
+          }
+        ],
+        "ports": [
+          {
+            "external": 80,
+            "internal": 80
+          }
+        ],
+        "volumes": [
+          {
+            "container_path": "/etc/nginx/nginx.conf",
+            "host_path": "C:\\Users\\loune\\OneDrive\\Desktop\\SUPINFO\\5HASH\\5HASH_Project\\nginx.conf"
+          }
+        ]
+      },
+      "PrestaShopContainer1": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/PrestaShopContainer1",
+            "uniqueId": "PrestaShopContainer1"
+          }
+        },
+        "depends_on": [
+          "docker_container.MySQLContainer"
+        ],
+        "env": [
+          "DB_SERVER=db",
+          "DB_USER=prestashop_user",
+          "DB_PASSWORD=prestashop_pass",
+          "DB_NAME=prestashop"
+        ],
+        "image": "${docker_image.PrestaShopImage.name}",
+        "name": "prestashop-1",
+        "networks_advanced": [
+          {
+            "name": "${docker_network.network.name}"
+          }
+        ],
+        "ports": [
+          {
+            "external": 8081,
+            "internal": 80
+          }
+        ]
+      },
+      "PrestaShopContainer2": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/PrestaShopContainer2",
+            "uniqueId": "PrestaShopContainer2"
+          }
+        },
+        "depends_on": [
+          "docker_container.MySQLContainer"
+        ],
+        "env": [
+          "DB_SERVER=db",
+          "DB_USER=prestashop_user",
+          "DB_PASSWORD=prestashop_pass",
+          "DB_NAME=prestashop"
+        ],
+        "image": "${docker_image.PrestaShopImage.name}",
+        "name": "prestashop-2",
+        "networks_advanced": [
+          {
+            "name": "${docker_network.network.name}"
+          }
+        ],
+        "ports": [
+          {
+            "external": 8082,
+            "internal": 80
+          }
+        ]
+      },
+      "PrestaShopContainer3": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/PrestaShopContainer3",
+            "uniqueId": "PrestaShopContainer3"
+          }
+        },
+        "depends_on": [
+          "docker_container.MySQLContainer"
+        ],
+        "env": [
+          "DB_SERVER=db",
+          "DB_USER=prestashop_user",
+          "DB_PASSWORD=prestashop_pass",
+          "DB_NAME=prestashop"
+        ],
+        "image": "${docker_image.PrestaShopImage.name}",
+        "name": "prestashop-3",
+        "networks_advanced": [
+          {
+            "name": "${docker_network.network.name}"
+          }
+        ],
+        "ports": [
+          {
+            "external": 8083,
+            "internal": 80
+          }
+        ]
+      }
+    },
+    "docker_image": {
+      "MySQLImage": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/MySQLImage",
+            "uniqueId": "MySQLImage"
+          }
+        },
+        "keep_locally": false,
+        "name": "mysql:5.7"
+      },
+      "NginxImage": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/NginxImage",
+            "uniqueId": "NginxImage"
+          }
+        },
+        "keep_locally": false,
+        "name": "nginx:latest"
+      },
+      "PrestaShopImage": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/PrestaShopImage",
+            "uniqueId": "PrestaShopImage"
+          }
+        },
+        "keep_locally": false,
+        "name": "prestashop/prestashop:latest"
+      }
+    },
+    "docker_network": {
+      "network": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/network",
+            "uniqueId": "network"
+          }
+        },
+        "driver": "bridge",
+        "name": "prestashop-network"
+      }
+    },
+    "docker_volume": {
+      "swiftyVolume": {
+        "//": {
+          "metadata": {
+            "path": "5Hash/swiftyVolume",
+            "uniqueId": "swiftyVolume"
+          }
+        },
+        "name": "mysql-swifty-volume"
+      }
+    }
+  },
+  "terraform": {
+    "backend": {
+      "local": {
+        "path": "C:\\Users\\loune\\OneDrive\\Desktop\\SUPINFO\\5HASH\\5HASH_Project\\terraform.5Hash.tfstate"
+      }
+    },
+    "required_providers": {
+      "docker": {
+        "source": "kreuzwerker/docker",
+        "version": "3.0.2"
+      }
+    }
+  }
+}
